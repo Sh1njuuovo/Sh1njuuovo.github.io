@@ -1,0 +1,11 @@
+---
+import Base from '../../layouts/Base.astro';
+import LifeList from '../../components/LifeList.astro';
+import { getLife } from '../../data/entries';
+---
+<Base title="生活">
+  <div class="column">
+    <h1>生活与碎片</h1>
+    <LifeList entries={await getLife()} />
+  </div>
+</Base>

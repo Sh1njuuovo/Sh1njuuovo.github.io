@@ -1,0 +1,102 @@
+---
+import Base from '../layouts/Base.astro';
+import Identity from '../components/Identity.astro';
+import Education from '../components/Education.astro';
+import LifeList from '../components/LifeList.astro';
+import EntryList from '../components/EntryList.astro';
+import Icon from '../components/Icon.astro';
+import { getLife, getPosts } from '../data/entries';
+
+const life = await getLife();
+const posts = await getPosts();
+const topics = [
+  { icon: 'llm', title: '大模型基础', url: '/notes/#llm' },
+  { icon: 'recsys', title: '推荐系统', url: '/notes/#recsys' },
+  { icon: 'algorithms', title: '数据结构与算法', url: '/notes/#algorithms' },
+  { icon: 'papers', title: '论文精读', url: '/papers/' },
+] as const;
+---
+<Base>
+  <div class="spread hero">
+    <Identity />
+    <figure>
+      <div class="frame">
+        <img src="/assets/img/silent-majority.jpg" alt="欅坂46《沉默的大多数》" width="1600" height="813" />
+      </div>
+      <figcaption><span>欅坂46</span>Silent Majority</figcaption>
+    </figure>
+  </div>
+  <div class="spread personal">
+    <Education />
+    <section>
+      <div class="section-title">
+        <h2>近期生活与碎片</h2>
+        <a class="more" href="/life/">全部生活<Icon name="arrow" size={16} /></a>
+      </div>
+      <LifeList entries={life.slice(0, 2)} />
+    </section>
+  </div>
+  <section class="features">
+    <div class="section-title"><h2>技术专栏与论文精选</h2></div>
+    <div class="topics">
+      {topics.map(topic => (
+        <a href={topic.url}>
+          <Icon name={topic.icon} size={25} />
+          <Icon name="external" size={16} />
+          <h3>{topic.title}</h3>
+        </a>
+      ))}
+    </div>
+  </section>
+  <section>
+    <div class="section-title">
+      <h2>近期更新</h2>
+      <a class="more" href="/archive/">全部归档<Icon name="arrow" size={16} /></a>
+    </div>
+    <EntryList entries={posts.slice(0, 5)} />
+  </section>
+</Base>
+
+<style>
+  .spread {
+    display: grid;
+    grid-template-columns: 4fr 5fr;
+    gap: 6%;
+    padding: 48px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .hero { align-items: center; padding-block: clamp(44px, 5.5vw, 74px); }
+  .frame { padding: 8px; background: var(--panel); border: 1px solid var(--line); }
+  figcaption {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 12px;
+    font: italic .93rem var(--serif);
+    color: var(--muted);
+  }
+  figcaption span { font: .78rem system-ui, sans-serif; letter-spacing: .08em; }
+  figcaption::before { content: ""; width: 25px; height: 1px; background: var(--accent); }
+  .features { padding: 48px 0; }
+  .topics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .topics a {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 24px 0;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 23px;
+    transition: border-color .18s, background .18s;
+  }
+  .topics a:hover { border-color: var(--accent); background: var(--tint); }
+  .topics svg { color: var(--accent); }
+  h3 { grid-column: 1 / -1; font-size: 1.15rem; }
+  @media (max-width: 860px) {
+    .spread { grid-template-columns: 1fr; gap: 36px; padding: 36px 0; }
+    .topics { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .topics a { padding: 16px 12px; }
+    h3 { font-size: 1rem; }
+    .features { padding: 36px 0; }
+  }
+</style>

@@ -1,0 +1,94 @@
+---
+import Icon from './Icon.astro';
+---
+<dialog aria-label="站内搜索">
+  <form method="dialog">
+    <Icon name="search" />
+    <input autofocus type="search" placeholder="搜索文章与随笔" aria-label="搜索文章与随笔" />
+    <button aria-label="关闭搜索"><Icon name="close" size={17} /></button>
+  </form>
+  <div id="results" aria-live="polite"></div>
+</dialog>
+
+<script>
+  const dialog = document.querySelector('dialog')!;
+  const input = dialog.querySelector('input')!;
+  const results = dialog.querySelector('#results')!;
+  document.querySelector('#search')!.addEventListener('click', () => dialog.showModal());
+  document.addEventListener('keydown', event => {
+    if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+      event.preventDefault();
+      dialog.showModal();
+      input.select();
+    }
+  });
+  dialog.addEventListener('click', event => {
+    if (event.target === dialog) dialog.close();
+  });
+
+  const indexUrl = '/pagefind/pagefind.js';
+  type Hit = { data: () => Promise<{ url: string; meta: { title: string }; excerpt: string }> };
+  input.addEventListener('input', async () => {
+    const query = input.value.trim();
+    results.replaceChildren();
+    if (!query) return;
+    if (import.meta.env.DEV) {
+      results.textContent = '请使用 npm run build 和 npm run preview 预览全文搜索。';
+      return;
+    }
+    const pagefind = await import(/* @vite-ignore */ indexUrl);
+    const hits: Hit[] = (await pagefind.search(query)).results;
+    const entries = await Promise.all(hits.map(hit => hit.data()));
+    if (input.value.trim() !== query) return;
+    if (!entries.length) results.textContent = '没有找到相关文章';
+    for (const entry of entries) {
+      const link = document.createElement('a');
+      link.href = entry.url;
+      link.textContent = entry.meta.title;
+      const excerpt = document.createElement('p');
+      excerpt.innerHTML = entry.excerpt;
+      link.append(excerpt);
+      results.append(link);
+    }
+  });
+</script>
+
+<style>
+  dialog {
+    width: min(92vw, 620px);
+    max-height: 70dvh;
+    margin: 14dvh auto auto;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--paper);
+    color: var(--ink);
+    box-shadow: 0 14px 70px #0002;
+  }
+  dialog::backdrop { background: #18191766; }
+  form {
+    position: sticky;
+    top: 0;
+    display: flex;
+    align-items: center;
+    padding: 10px 18px;
+    gap: 12px;
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+  }
+  input {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    background: transparent;
+    padding: 10px 0;
+    color: inherit;
+    font: inherit;
+    outline: none;
+  }
+  input::-webkit-search-cancel-button { -webkit-appearance: none; }
+  #results:not(:empty) { padding: 16px 20px; }
+  #results :global(a) { display: block; padding: 10px 0; }
+  #results :global(p) { font-size: .87rem; color: var(--muted); margin: 4px 0; }
+  #results :global(mark) { background: var(--tint); color: var(--accent); }
+</style>

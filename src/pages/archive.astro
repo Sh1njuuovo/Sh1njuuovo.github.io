@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import EntryList from '../components/EntryList.astro';
+import { getArchive, formatDate } from '../data/entries';
+const entries = await getArchive();
+const years = new Set(entries.map(entry => formatDate(entry.data.date).slice(0, 4)));
+---
+<Base title="归档">
+  <div class="column">
+    <h1>归档</h1>
+    {[...years].map(year => (
+      <section>
+        <div class="section-title"><h2>{year}</h2></div>
+        <EntryList entries={entries.filter(entry => formatDate(entry.data.date).startsWith(year))} />
+      </section>
+    ))}
+  </div>
+</Base>

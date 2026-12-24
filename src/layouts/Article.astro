@@ -1,0 +1,79 @@
+---
+import type { MarkdownHeading } from 'astro';
+import Base from './Base.astro';
+import { formatDate, type Entry } from '../data/entries';
+import 'katex/dist/katex.min.css';
+import '../styles/article.css';
+
+interface Props { entry: Entry; headings: MarkdownHeading[]; active: string }
+const { entry, headings, active } = Astro.props;
+const { title, date, tags } = entry.data;
+const description = entry.collection === 'posts' ? entry.data.description : undefined;
+const toc = headings.filter(({ depth }) => depth === 2 || depth === 3);
+const units = entry.body?.match(/[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]|[\w]+/gu)?.length ?? 0;
+const minutes = Math.max(1, Math.ceil(units / 350));
+---
+<Base title={title} description={description} active={active}>
+  <div class:list={['reading', { 'with-toc': toc.length > 0 }]}>
+    <article data-pagefind-body>
+      <header>
+        <div class="meta" data-pagefind-ignore>
+          <slot name="category" />
+          <time datetime={date.toISOString()}>{formatDate(date)}</time>
+          <span>约 {minutes} 分钟</span>
+          {entry.collection === 'posts' && entry.data.draft && <span>草稿</span>}
+        </div>
+        <h1 data-pagefind-meta="title">{title}</h1>
+        {tags.length > 0 && <div class="meta">{tags.map(tag => <span>#{tag}</span>)}</div>}
+      </header>
+      <div class="prose"><slot /></div>
+      <div data-pagefind-ignore><slot name="after" /></div>
+    </article>
+    {toc.length > 0 && (
+      <aside>
+        <nav aria-label="文章目录">
+          <strong>目录</strong>
+          {toc.map(heading => (
+            <a class:list={{ nested: heading.depth === 3 }} href={`#${heading.slug}`}>{heading.text}</a>
+          ))}
+        </nav>
+      </aside>
+    )}
+  </div>
+</Base>
+
+<script>
+  document.querySelectorAll<HTMLPreElement>('.prose pre.astro-code').forEach(pre => {
+    const button = document.createElement('button');
+    button.textContent = '复制';
+    button.addEventListener('click', async () => {
+      await navigator.clipboard.writeText(pre.querySelector('code')!.textContent!);
+      button.textContent = '已复制';
+      setTimeout(() => button.textContent = '复制', 1600);
+    });
+    const block = document.createElement('div');
+    block.className = 'code-block';
+    pre.replaceWith(block);
+    block.append(pre, button);
+  });
+
+  const diagrams = Array.from(document.querySelectorAll('.prose pre > code.language-mermaid'), code => ({
+    source: code.textContent!,
+    container: code.parentElement!,
+  }));
+  async function loadDiagrams() {
+    const { default: mermaid } = await import('mermaid');
+    async function draw() {
+      const dark = document.documentElement.dataset.theme === 'dark';
+      mermaid.initialize({ startOnLoad: false, theme: dark ? 'dark' : 'neutral' });
+      for (const [index, { source, container }] of diagrams.entries()) {
+        const { svg } = await mermaid.render(`diagram-${index}`, source);
+        container.className = 'diagram';
+        container.innerHTML = svg;
+      }
+    }
+    new MutationObserver(draw).observe(document.documentElement, { attributeFilter: ['data-theme'] });
+    await draw();
+  }
+  if (diagrams.length) loadDiagrams();
+</script>

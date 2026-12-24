@@ -1,5 +1,0 @@
-# 侧边栏文案。key 用文件名（不含扩展名），会和主题自带的词条合并。
-# 主题自带的四个键是 categories / tags / archives / about，这里只覆盖需要改的。
-tabs:
-  archives: 笔记
-  links: 常用链接

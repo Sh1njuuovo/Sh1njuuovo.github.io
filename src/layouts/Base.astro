@@ -1,0 +1,67 @@
+---
+import Icon from '../components/Icon.astro';
+import Search from '../components/Search.astro';
+import { profile } from '../data/profile';
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  active?: string;
+}
+const { title, description = 'Shinjuu 的生活随笔、技术笔记与论文精读', active = Astro.url.pathname } = Astro.props;
+const nav = [['首页', '/'], ['生活', '/life/'], ['技术', '/notes/'], ['论文', '/papers/'], ['关于', '/about/']];
+---
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>
+      document.documentElement.dataset.theme = localStorage.getItem('theme') || 'light';
+    </script>
+    <title>{title ? `${title} · ${profile.name}` : profile.name}</title>
+    <meta name="description" content={description} />
+    <link rel="alternate" type="application/rss+xml" title={profile.name} href="/rss.xml" />
+  </head>
+  <body>
+    <header class="masthead wrap">
+      <a class="brand" href="/">{profile.name}</a>
+      <nav id="navigation" aria-label="主导航">
+        {nav.map(([label, url]) => <a href={url} aria-current={active === url ? 'page' : undefined}>{label}</a>)}
+      </nav>
+      <div class="actions">
+        <button id="search" aria-label="搜索" aria-keyshortcuts="Meta+k Control+k">
+          <Icon name="search" /><kbd>⌘ K</kbd>
+        </button>
+        <button id="theme" aria-label="切换明暗主题">
+          <span class="moon"><Icon name="moon" /></span><span class="sun"><Icon name="sun" /></span>
+        </button>
+        <button id="menu" aria-label="导航菜单" aria-controls="navigation" aria-expanded="false">
+          <Icon name="menu" />
+        </button>
+      </div>
+    </header>
+    <Search />
+    <main class="wrap"><slot /></main>
+    <footer class="wrap">
+      <span>© {new Date().getFullYear()} {profile.name}</span>
+      <a href="/archive/">归档</a>
+      <a href="/rss.xml">RSS</a>
+    </footer>
+    <script>
+      const root = document.documentElement;
+      document.querySelector('#theme')!.addEventListener('click', () => {
+        const theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+        root.dataset.theme = theme;
+        localStorage.setItem('theme', theme);
+      });
+
+      const menu = document.querySelector('#menu')!;
+      const nav = document.querySelector('#navigation')!;
+      menu.addEventListener('click', () => {
+        menu.setAttribute('aria-expanded', String(nav.classList.toggle('open')));
+      });
+    </script>
+  </body>
+</html>

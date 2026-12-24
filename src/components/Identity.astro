@@ -1,0 +1,42 @@
+---
+import { profile } from '../data/profile';
+import Icon from './Icon.astro';
+const [lyric, credit] = profile.epigraph.split('——');
+---
+<div class="identity">
+  <div class="name">
+    <img src={profile.avatar} width="94" height="94" alt={profile.name} />
+    <div>
+      <h1>{profile.name}</h1>
+      <p>{profile.role}</p>
+    </div>
+  </div>
+  <blockquote lang="ja">
+    {lyric}
+    <cite>——{credit}</cite>
+  </blockquote>
+  <div class="tags">
+    {[...profile.topics, ...profile.interests].map(label => <span>{label}</span>)}
+  </div>
+  <div class="links">
+    {profile.socials.map(link => <a href={link.url}>{link.name}<Icon name="external" size={14} /></a>)}
+  </div>
+</div>
+<style>
+  .name { display: flex; align-items: center; gap: 22px; }
+  img { border-radius: 50%; width: clamp(74px, 8vw, 94px); }
+  h1 { font-size: clamp(2.65rem, 5vw, 3.9rem); letter-spacing: -.055em; line-height: 1.06; }
+  p { margin-top: 6px; color: var(--muted); letter-spacing: .03em; }
+  blockquote {
+    margin: 28px 0 22px;
+    font: 1.16rem/1.8 var(--serif);
+    margin-left: -.5em;
+  }
+  cite { display: block; font: normal .82rem/1.8 system-ui, sans-serif; margin: 6px 0 0 .7em; color: var(--muted); }
+  .tags { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 20px; }
+  .tags span { font-size: .78rem; border-radius: 5px; padding: 2px 8px; background: var(--tint); color: var(--accent); }
+  @media (max-width: 480px) {
+    blockquote { font-size: 1rem; }
+    cite { font-size: .75rem; }
+  }
+</style>

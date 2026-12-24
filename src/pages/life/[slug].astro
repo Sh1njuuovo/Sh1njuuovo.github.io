@@ -1,0 +1,23 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import Article from '../../layouts/Article.astro';
+import { getLife } from '../../data/entries';
+import Icon from '../../components/Icon.astro';
+
+interface Props { entry: CollectionEntry<'life'> }
+export async function getStaticPaths() {
+  return (await getLife()).map(entry => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+const { entry } = Astro.props;
+const { Content, headings } = await render(entry);
+const { kind, image, title, listening } = entry.data;
+---
+<Article entry={entry} headings={headings} active="/life/">
+  <a slot="category" href="/life/">{kind === 'moment' ? '碎片' : '随笔'}</a>
+  {image && <img src={image} alt={title} />}
+  <Content />
+  {listening && <p class="meta"><Icon name="music" size={16} /> {listening}</p>}
+</Article>

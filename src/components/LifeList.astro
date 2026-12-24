@@ -1,0 +1,28 @@
+---
+import { entryUrl, formatDate, type Entry } from '../data/entries';
+import Icon from './Icon.astro';
+interface Props { entries: Extract<Entry, { collection: 'life' }>[] }
+const { entries } = Astro.props;
+---
+{entries.map(entry => (
+  <a class="life" href={entryUrl(entry)}>
+    <div class="meta">
+      <time datetime={entry.data.date.toISOString()}>{formatDate(entry.data.date)}</time>
+      <span>{entry.data.kind === 'moment' ? '碎片' : '随笔'}</span>
+      {entry.data.tags.map(tag => <span>#{tag}</span>)}
+    </div>
+    <h3>{entry.data.title}</h3>
+    {entry.data.kind === 'moment' && <p>{entry.body}</p>}
+    {entry.data.image && <img src={entry.data.image} alt={entry.data.title} loading="lazy" />}
+    {entry.data.listening && <div class="listening"><Icon name="music" size={16} />{entry.data.listening}</div>}
+  </a>
+))}
+<style>
+  .life { display: block; }
+  .life + .life { margin-top: 30px; padding-top: 30px; border-top: 1px solid var(--line); }
+  .meta, .listening { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .listening { color: var(--accent); margin-top: 12px; font-size: .9rem; }
+  h3 { margin: 9px 0 6px; font-size: 1.2rem; }
+  p { color: var(--muted); line-height: 1.9; white-space: pre-line; }
+  img { margin-top: 16px; max-height: 360px; }
+</style>

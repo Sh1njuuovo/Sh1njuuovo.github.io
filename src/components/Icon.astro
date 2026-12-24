@@ -1,0 +1,22 @@
+---
+const paths = {
+  search: 'M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0ZM15 15l6 6',
+  moon: 'M21 13a9 9 0 1 1-10-10 8 8 0 0 0 10 10Z',
+  sun: 'M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5',
+  menu: 'M3 7h18M3 17h18',
+  close: 'M5 5l14 14M19 5 5 19',
+  arrow: 'M3 12h17m-6-6 6 6-6 6',
+  external: 'M5 19 19 5M6 5h13v13',
+  llm: 'M12 3 2 8l10 5 10-5-10-5ZM2 12l10 5 10-5M2 16l10 5 10-5',
+  recsys: 'M9 6a3 3 0 1 1-6 0 3 3 0 1 1 6 0Zm12 5a3 3 0 1 1-6 0 3 3 0 1 1 6 0ZM11 19a3 3 0 1 1-6 0 3 3 0 1 1 6 0ZM9 7l6 3m-5 7 6-4M6 9l2 7',
+  algorithms: 'm7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16',
+  papers: 'M4 3h12l4 4v14H4V3Zm11 0v5h5M8 12h8m-8 4h6',
+  music: 'M9 17V5l12-2v12M9 17a3 3 0 1 1-6 0 3 3 0 1 1 6 0Zm12-2a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z',
+};
+interface Props { name: keyof typeof paths; size?: number }
+const { name, size = 20 } = Astro.props;
+---
+<svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor"
+  stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d={paths[name]} />
+</svg>

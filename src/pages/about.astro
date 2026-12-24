@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import Identity from '../components/Identity.astro';
+import Education from '../components/Education.astro';
+import Icon from '../components/Icon.astro';
+import { profile } from '../data/profile';
+---
+<Base title="关于">
+  <div class="column">
+    <section>
+      <Identity />
+      <p>我在 {profile.education.at(-1)?.school} 读硕士，主要学习{profile.topics.join('和')}。这里放我的学习笔记和生活随笔。</p>
+    </section>
+    <Education />
+    <section>
+      <h2>音乐与兴趣</h2>
+      <p lang="ja">{profile.interests.join('　/　')}</p>
+    </section>
+    {profile.projects?.length ? (
+      <section>
+        <h2>项目</h2>
+        {profile.projects.map(project => <p><a href={project.url}>{project.name}</a> · {project.description}</p>)}
+      </section>
+    ) : null}
+    <section>
+      <div class="section-title"><h2>常用书签</h2></div>
+      <div class="links">
+        {profile.bookmarks.map(link => <a href={link.url}>{link.name}<Icon name="external" size={14} /></a>)}
+      </div>
+    </section>
+  </div>
+</Base>
+<style>
+  p { margin-top: 18px; }
+</style>

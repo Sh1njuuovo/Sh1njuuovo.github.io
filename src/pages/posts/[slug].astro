@@ -1,0 +1,45 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import { entryUrl, getPosts, series } from '../../data/entries';
+import Article from '../../layouts/Article.astro';
+
+type Post = CollectionEntry<'posts'>;
+interface Props { entry: Post; previous?: Post; next?: Post }
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map(entry => {
+    const group = posts.filter(post => post.data.series === entry.data.series);
+    const index = group.indexOf(entry);
+    return {
+      params: { slug: entry.id },
+      props: { entry, previous: group[index - 1], next: group[index + 1] },
+    };
+  });
+}
+
+const { entry, previous, next } = Astro.props;
+const { Content, headings } = await render(entry);
+const paper = entry.data.section === 'paper';
+---
+<Article entry={entry} headings={headings} active={paper ? '/papers/' : '/notes/'}>
+  <a slot="category" href={paper ? '/papers/' : `/notes/#${entry.data.series}`}>{series[entry.data.series]}</a>
+  <Content />
+  <nav slot="after" aria-label="同专题文章">
+    {previous && <a href={entryUrl(previous)}><span>上一篇</span>{previous.data.title}</a>}
+    {next && <a class="next" href={entryUrl(next)}><span>下一篇</span>{next.data.title}</a>}
+  </nav>
+</Article>
+<style>
+  nav {
+    border-top: 1px solid var(--line);
+    margin-top: 48px;
+    padding-top: 24px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+  }
+  nav a { overflow-wrap: anywhere; }
+  span { display: block; font-size: .82rem; color: var(--muted); margin-bottom: 5px; }
+  .next { grid-column: 2; text-align: right; }
+</style>

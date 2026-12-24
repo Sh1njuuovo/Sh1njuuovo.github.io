@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import EntryList from '../components/EntryList.astro';
+import { getPosts, series } from '../data/entries';
+const notes = (await getPosts()).filter(entry => entry.data.section === 'note');
+const topics = ['llm', 'recsys', 'algorithms', 'coding'] as const;
+---
+<Base title="技术">
+  <div class="column">
+    <h1>技术笔记</h1>
+    <nav class="links" aria-label="专题">
+      {topics.map(key => <a href={`#${key}`}>{series[key]}</a>)}
+    </nav>
+    {topics.map(key => (
+      <section id={key}>
+        <div class="section-title"><h2>{series[key]}</h2></div>
+        <EntryList entries={notes.filter(entry => entry.data.series === key)} />
+      </section>
+    ))}
+  </div>
+</Base>
+<style>
+  nav { margin-bottom: 42px; }
+</style>

@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import EntryList from '../components/EntryList.astro';
+import { getPosts } from '../data/entries';
+const papers = (await getPosts()).filter(entry => entry.data.section === 'paper');
+---
+<Base title="论文">
+  <div class="column">
+    <h1>论文精读</h1>
+    <EntryList entries={papers} descriptions />
+  </div>
+</Base>
