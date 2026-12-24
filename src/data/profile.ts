@@ -7,7 +7,6 @@ interface Profile {
   avatar: string;
   epigraph: string;
   interests: string[];
-  topics: string[];
   education: { years: string; school: string }[];
   socials: Link[];
   projects?: Project[];
@@ -20,7 +19,6 @@ export const profile: Profile = {
   avatar: '/assets/img/avatar.jpg',
   epigraph: '「巡り合って 愛し合って 無になって」——「なぜ 恋をして来なかったんだろう？」by 櫻坂46',
   interests: ['櫻坂46', 'ずっと真夜中でいいのに。'],
-  topics: ['大模型', '推荐系统'],
   education: [
     { years: '2019–2022', school: 'Xuzhou No.1 Middle School' },
     { years: '2022–2026', school: 'Hohai University' },

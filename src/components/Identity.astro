@@ -15,8 +15,8 @@ const [lyric, credit] = profile.epigraph.split('——');
     {lyric}
     <cite>——{credit}</cite>
   </blockquote>
-  <div class="tags">
-    {[...profile.topics, ...profile.interests].map(label => <span>{label}</span>)}
+  <div class="tags" lang="ja">
+    {profile.interests.map(label => <span>{label}</span>)}
   </div>
   <div class="links">
     {profile.socials.map(link => <a href={link.url}>{link.name}<Icon name="external" size={14} /></a>)}
