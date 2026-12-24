@@ -22,7 +22,6 @@ const nav = [['首页', '/'], ['生活', '/life/'], ['技术', '/notes/'], ['论
     </script>
     <title>{title ? `${title} · ${profile.name}` : profile.name}</title>
     <meta name="description" content={description} />
-    <link rel="alternate" type="application/rss+xml" title={profile.name} href="/rss.xml" />
   </head>
   <body>
     <header class="masthead wrap">
@@ -47,7 +46,6 @@ const nav = [['首页', '/'], ['生活', '/life/'], ['技术', '/notes/'], ['论
     <footer class="wrap">
       <span>© {new Date().getFullYear()} {profile.name}</span>
       <a href="/archive/">归档</a>
-      <a href="/rss.xml">RSS</a>
     </footer>
     <script>
       const root = document.documentElement;

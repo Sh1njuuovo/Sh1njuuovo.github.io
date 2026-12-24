@@ -20,8 +20,6 @@
   <a href="https://sh1njuuovo.github.io/papers/">论文</a>
   &nbsp;·&nbsp;
   <a href="https://sh1njuuovo.github.io/about/">关于</a>
-  &nbsp;·&nbsp;
-  <a href="https://sh1njuuovo.github.io/rss.xml">RSS</a>
 </p>
 
 <p>
@@ -57,7 +55,6 @@
 | `/papers/` | **论文** | 独立论文精读区，沉淀推荐系统与大模型相关论文笔记 |
 | `/about/` | **关于** | 个人经历、兴趣爱好（櫻坂46、ずっと真夜中でいいのに。）与常用书签 |
 | `/archive/` | **归档** | 全站时间线归档，支持顶部 `⌘K` / `Ctrl + K` 中文全文检索 |
-| `/rss.xml` | **订阅** | 全站 RSS 订阅源（同步兼容 `/feed.xml`） |
 
 ## 设计与特性
 
@@ -81,7 +78,7 @@
 │   │   ├── profile.ts                   # 个人资料、经历、书签与项目统一配置
 │   │   └── entries.ts                   # 集合查询、排序与专题定义
 │   ├── layouts/                         # 全局页框与文章阅读布局
-│   ├── pages/                           # 路由页面与 RSS 输出
+│   ├── pages/                           # 路由页面
 │   ├── styles/                          # 全局与正文排版样式
 │   └── content.config.ts                # Content Collections Schema 校验
 └── astro.config.mjs                     # Astro、Markdown、KaTeX 与 Shiki 配置

@@ -26,7 +26,6 @@ export const profile: Profile = {
   ],
   socials: [
     { name: 'GitHub', url: 'https://github.com/Sh1njuuovo' },
-    { name: 'RSS', url: '/rss.xml' },
   ],
   projects: [],
   bookmarks: [
