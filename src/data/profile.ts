@@ -24,7 +24,7 @@ export const profile: Profile = {
   education: [
     { years: '2019–2022', school: 'Xuzhou No.1 Middle School' },
     { years: '2022–2026', school: 'Hohai University' },
-    { years: '2026–now', school: 'USTC' },
+    { years: '2026–now', school: 'University of Science and Technology of China' },
   ],
   socials: [
     { name: 'GitHub', url: 'https://github.com/Sh1njuuovo' },
